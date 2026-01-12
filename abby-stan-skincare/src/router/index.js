@@ -10,7 +10,7 @@ const routes = [
   {
     path: '/products',
     name: 'products',
-    component: () => import('../views/ProductView.vue')
+    component: () => import('../views/ProductsView.vue')
   },
   {
     path: '/about',
@@ -21,11 +21,15 @@ const routes = [
     path: '/contact',
     name: 'contact',
     component: () => import('../views/ContactView.vue')
+  },
+  {
+    path: '/:catchAll(.*)',
+    redirect: '/'
   }
 ]
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: createWebHistory(process.env.BASE_URL), // Use createWebHistory
   routes,
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) {
